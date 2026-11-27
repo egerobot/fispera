@@ -14,7 +14,7 @@ Fispera is a pre-accounting (bookkeeping) workspace for small businesses. Sales 
 
 | Area | What you do there |
 |---|---|
-| Sales and invoices | Invoices with line items, discounts and tax; approve, cancel, restore, archive; turn a quote or order into an invoice; share a link the customer opens without signing in |
+| Sales and invoices | Invoices with line items, discounts and tax; approve, cancel, restore, archive; turn a quote or order into an invoice; share a link the customer opens without signing in; on a foreign-currency invoice the rate is filled from the official source for the issue date, and the exchange difference is worked out on collection or payment (countries under [Exchange rates](#exchange-rates)) |
 | Expenses | Purchase invoices and other expenses, each with its own payment |
 | Customers and suppliers | One card per company or person, statement of account, collections and payments from the card |
 | Products and stock | Goods and services in one catalogue; stock in, out, count, adjustment and transfer, per warehouse; low-stock list and stock value |
@@ -58,6 +58,19 @@ Each runs in its own currency, with a neutral chart of accounts and a general ta
 
 The live list comes from the API: `GET https://client-api.fispera.com/api/v1/countries`.
 
+### Exchange rates
+
+Fispera fetches exchange rates from six official publishers, three times a day, and uses them for the countries below. Countries not listed here have no official rate source set yet.
+
+| Publisher | Countries |
+|---|---|
+| Central Bank of the Republic of Türkiye (TCMB) | Türkiye |
+| Federal Reserve H.10 release | United States |
+| European Central Bank reference rates | Austria, Belgium, Bulgaria, Croatia, Cyprus, Estonia, Finland, France, Greece, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Portugal, Slovakia, Slovenia, Spain |
+| HM Revenue & Customs monthly rates | United Kingdom |
+| Central Bank of Russia | Russia |
+| CFETS central parity | China |
+
 ## Türkiye: GİB e-Arşiv and e-Fatura portal extension
 
 For companies in Türkiye, the **Fispera — GİB Portals** browser extension works on GİB's own e-Arşiv Portal and e-Fatura Portal, inside the session you open yourself. You issue the document on GİB's portal; Fispera prepares it and the extension fills the form.
@@ -96,7 +109,7 @@ Fispera küçük işletmeler için ön muhasebe programıdır: satış ve alış
 
 ### Her ülkede her firmaya
 
-- **Satış faturası** — satır, iskonto ve vergi; onayla, iptal et, geri al, arşivle; teklif ya da siparişi faturaya çevir; müşterinin giriş yapmadan açtığı paylaşım bağlantısı
+- **Satış faturası** — satır, iskonto ve vergi; onayla, iptal et, geri al, arşivle; teklif ya da siparişi faturaya çevir; müşterinin giriş yapmadan açtığı paylaşım bağlantısı; dövizli faturada kur, düzenleme tarihindeki resmî kaynaktan gelir, kur farkı tahsilat ya da ödemede hesaplanır (ülkeler "Döviz kurları" bölümünde)
 - **Giderler** — alış faturası ve diğer giderler, her biri kendi ödemesiyle
 - **Cari hesap takibi** — müşteri ve tedarikçi kartı, cari ekstre, karttan tahsilat ve ödeme
 - **Stok takibi** — ürün ve hizmet kataloğu; depo bazında giriş, çıkış, sayım, düzeltme ve depolar arası transfer; düşük stok listesi ve stok değeri
@@ -116,13 +129,24 @@ Vergi oranlarını firma kendisi tanımlar. Yalnız Türkiye'de yerleşik genel 
 - **Tam paket — ABD:** Schedule C satırlarına bağlı hesap planı; EIN, SSN ve ITIN denetimi; şirket türüne göre federal beyanname formu (Schedule C, Form 1065, Form 1120-S, Form 1120) ve form raporu; tedarikçi W-9 durumu ve Form 1099 takibi; tahmini vergi.
 - **Tam paket — Türkiye:** Tek Düzen Hesap Planı; VKN ve TCKN denetimi; %20 genel KDV oranı; faturada KDV tevkifatı ve stopaj; vergi dairesi; GİB portal eklentisi.
 - **Uluslararası taban — 55 ülke:** ülkenin kendi para birimi ve biçimi, nötr hesap planı, genel vergi numarası biçim denetimi; yasal özellik ve varsayılan vergi oranı yoktur.
-  - Avro bölgesi: Avusturya, Belçika, Bulgaristan, Hırvatistan, Kıbrıs, Estonya, Finlandiya, Fransa, Almanya, Yunanistan, İrlanda, İtalya, Letonya, Litvanya, Lüksemburg, Malta, Hollanda, Portekiz, Slovakya, Slovenya, İspanya
+  - Avro bölgesi: Almanya, Avusturya, Belçika, Bulgaristan, Estonya, Finlandiya, Fransa, Hırvatistan, Hollanda, İrlanda, İspanya, İtalya, Kıbrıs, Letonya, Litvanya, Lüksemburg, Malta, Portekiz, Slovakya, Slovenya, Yunanistan
   - AB, kendi para birimiyle: Çekya, Danimarka, Macaristan, Polonya, Romanya, İsveç
   - Avrupa'nın geri kalanı: Birleşik Krallık, İsviçre, Norveç, İzlanda, Ukrayna
   - Avrasya: Rusya, Kazakistan, Azerbaycan, Gürcistan
   - Amerika: Kanada, Meksika
   - Doğu ve Güneydoğu Asya: Çin, Japonya, Güney Kore, Tayvan, Hong Kong, Singapur, Malezya, Tayland, Vietnam, Endonezya, Filipinler
   - Güney Asya, Okyanusya, Körfez: Hindistan, Avustralya, Yeni Zelanda, Birleşik Arap Emirlikleri, Suudi Arabistan, Katar
+
+### Döviz kurları
+
+Fispera döviz kurlarını altı resmî kaynaktan günde üç kez çeker ve aşağıdaki ülkelerde kullanır. Burada olmayan ülkeler için henüz resmî kur kaynağı tanımlı değildir.
+
+- **TCMB:** Türkiye
+- **Federal Reserve H.10:** ABD
+- **Avrupa Merkez Bankası referans kurları:** Avusturya, Belçika, Bulgaristan, Estonya, Finlandiya, Fransa, Hırvatistan, Hollanda, İrlanda, İspanya, İtalya, Kıbrıs, Letonya, Litvanya, Lüksemburg, Malta, Portekiz, Slovakya, Slovenya, Yunanistan
+- **HMRC aylık kurları:** Birleşik Krallık
+- **Rusya Merkez Bankası:** Rusya
+- **CFETS merkezî parite:** Çin
 
 ### Türkiye: GİB e-Arşiv ve e-Fatura portal eklentisi
 
