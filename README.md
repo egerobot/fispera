@@ -1,74 +1,85 @@
-# Fispera — pre-accounting web app and GİB e-Arşiv / e-Fatura portal extension
+# Fispera — multi-country pre-accounting web app
 
-**Invoices, expenses, customers and suppliers (cari), stock, cash and bank, cheques and notes, trial balance (mizan) and ledger in one web app — plus a browser extension that fills your e-Arşiv and e-Fatura invoices on GİB's own portals and brings incoming e-invoices into Fispera.**
+**Invoices, expenses, customers and suppliers, stock, cash and bank, cheques and notes, trial balance and ledger in one web app — for a company in any of 57 countries, in its own currency. Full country packs for the United States and Türkiye.**
 
-[Open the app](https://webapp.fispera.com) · [fispera.com](https://www.fispera.com/en/index.html) · [Browser extension](https://www.fispera.com/en/browser-extension.html) · [Support](https://www.fispera.com/en/support.html) · [Türkçe](#türkçe)
+[Open the app](https://webapp.fispera.com) · [fispera.com](https://www.fispera.com/en/index.html) · [Support](https://www.fispera.com/en/support.html) · [Türkçe](#türkçe)
 
-Fispera is a pre-accounting (ön muhasebe) workspace for businesses in Türkiye. Sales and purchase invoices, contacts, stock, cash and bank accounts and cheques live in one ledger, and the month ends with an export your accountant can use.
+Fispera is a pre-accounting (bookkeeping) workspace for small businesses. Sales and purchase invoices, contacts, stock, cash and bank accounts and cheques live in one ledger, and the month ends with an export your accountant can use. Each company is opened in its own country: the country decides the functional currency, number and date formats, the chart of accounts and the tax ID check (national checks in the full packs, a general format check elsewhere).
 
 > This repository is the product page. It holds documentation and links, not the source code of the service.
 
 ---
 
-## What Fispera covers
+## What every company gets, in every country
 
 | Area | What you do there |
 |---|---|
-| Sales and invoices | Invoices with line items, discounts, VAT and withholding (tevkifat); approve, cancel, restore, archive; turn a quote or order into an invoice; share a link the customer opens without signing in |
-| Expenses | Purchase invoices, plus salary, tax and bank expenses, each with its own payment |
-| Customers and suppliers (cari) | One card per company or person, statement of account, collections and payments from the card |
+| Sales and invoices | Invoices with line items, discounts and tax; approve, cancel, restore, archive; turn a quote or order into an invoice; share a link the customer opens without signing in |
+| Expenses | Purchase invoices and other expenses, each with its own payment |
+| Customers and suppliers | One card per company or person, statement of account, collections and payments from the card |
 | Products and stock | Goods and services in one catalogue; stock in, out, count, adjustment and transfer, per warehouse; low-stock list and stock value |
 | Cash and bank | Cash, bank, credit card and POS accounts, each in its own currency; transfers between accounts |
 | Bank statement matching | Import the statement as CSV and match each line to the document waiting for it |
 | Cheques and notes | Portfolio, deposited, collected, endorsed, outstanding, paid, bounced |
-| Reports | Income and expense, VAT summary, cash position, cash-flow forecast, expenses by category, receivables and payables ageing |
-| Bookkeeping | Trial balance (mizan) and ledger (defter-i kebir) |
+| Reports | Income and expense, tax summary, cash position, cash-flow forecast, expenses by category, receivables and payables ageing |
+| Bookkeeping | Trial balance and ledger |
 | Exports | Receivables and payables ageing as XLSX; one accountant export as ZIP |
 | Bulk import | Contacts and products from a CSV template |
-| Companies and roles | Several companies under one login; owner, admin, accountant, staff and viewer roles; audit trail |
+| Companies and roles | Belong to several companies under one login and switch between them, each company in its own country; owner, admin, accountant, staff and viewer roles; audit trail |
+
+Tax rates are defined by the company itself. Only Türkiye has a built-in standard rate (20%); elsewhere Fispera assumes no rate.
 
 The web app is in English and Turkish.
 
-## GİB e-Arşiv and e-Fatura portals: the browser extension
+## Supported countries
 
-**Fispera — GİB Portals** works on GİB's own e-Arşiv Portal and e-Fatura Portal, inside the session you open yourself.
+A company can be opened in 57 countries. Two of them have a **full country pack** — the country's own chart of accounts, tax ID types and statutory features. The other 55 run on the **international baseline**: the country's own currency and formatting, a neutral chart of accounts and a tax ID format check, with no statutory feature and no assumed tax rate.
 
-**Issuing an invoice**
+### Full packs
 
-1. Once, in Fispera's settings: set the e-Document channel to "I issue them myself on GİB's portals". The document is then issued by you, on GİB's portal; Fispera prepares it and the extension fills the form.
-2. In Fispera, approve the invoice and choose "Issue e-Archive invoice" or "Issue e-Invoice".
-3. Sign in to the GİB e-Arşiv Portal or e-Fatura Portal with your own password.
-4. Press "Fill in portal" in the side panel. Buyer, rows, units, VAT and withholding go into the portal form.
-5. The extension compares the portal's own row amounts, VAT and amount payable with Fispera, and tells you if they differ. You check the form and press "Oluştur".
-6. e-Arşiv: you confirm GİB's SMS code. e-Fatura: you sign the draft with GİB's signing tool (GİB İmzalama Aracı) and your e-seal, then press "Gönder".
-7. The extension writes the GİB document number, the ETTN and the document's HTML (and its XML, when the portal provides it) to the invoice in Fispera.
+| Country | Currency | What the pack adds |
+|---|---|---|
+| **United States** | USD | Chart of accounts mapped to Schedule C lines; EIN, SSN and ITIN checks; the federal return form for the business entity (Schedule C, Form 1065, Form 1120-S, Form 1120) with a form report; vendor W-9 status and Form 1099 tracking; estimated tax |
+| **Türkiye** | TRY | Uniform chart of accounts (Tek Düzen Hesap Planı); VKN and TCKN checks; 20% standard VAT; VAT withholding (tevkifat) and income withholding (stopaj) on invoices; tax office; the GİB portal browser extension (below) |
 
-**Incoming e-invoices**
+### International baseline — 55 countries
 
-Pick a period (last 30 days, 3 months or 6 months) and press "Bring incoming invoices into Fispera". Invoices in the e-Fatura Portal inbox land in Fispera's incoming e-documents; Fispera reads the sender, date, VAT and totals from the invoice XML and keeps each invoice once. An invoice you accept in Fispera becomes a draft purchase invoice. The accept or reject answer to the sender is given in the portal, with your e-seal.
+Each runs in its own currency, with a neutral chart of accounts and a general tax ID format check.
 
-**What the extension checks, and what it leaves to you**
-
-- If the tax number signed in to the portal is not your Fispera company's, nothing is typed.
-- Before typing, the extension checks the portal form; a missing field stops the fill and is reported.
-- An incoming invoice is saved only when it is addressed to your company.
-- Pressing "Oluştur", signing, the SMS confirmation, cancelling and deleting stay with you.
-- Your GİB password never enters the extension or Fispera.
-- It runs only on the GİB portal addresses and on Fispera.
-
-| Browser | Store |
+| Region | Countries (currency) |
 |---|---|
-| Chrome (116 or later) | [Chrome Web Store](https://chromewebstore.google.com/detail/goepnadhaagglmnombfpjimjjpclbmnp) |
-| Microsoft Edge | [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ocelmnijblinmehdopbemafgpfijlobh) |
-| Firefox | [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/fispera-gib-portals/) |
+| European Union — euro area | Austria, Belgium, Bulgaria, Croatia, Cyprus, Estonia, Finland, France, Germany, Greece, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Portugal, Slovakia, Slovenia, Spain (EUR) |
+| European Union — own currency | Czechia (CZK), Denmark (DKK), Hungary (HUF), Poland (PLN), Romania (RON), Sweden (SEK) |
+| Rest of Europe | United Kingdom (GBP), Switzerland (CHF), Norway (NOK), Iceland (ISK), Ukraine (UAH) |
+| Eurasia | Russia (RUB), Kazakhstan (KZT), Azerbaijan (AZN), Georgia (GEL) |
+| Americas | Canada (CAD), Mexico (MXN) |
+| East and South-East Asia | China (CNY), Japan (JPY), South Korea (KRW), Taiwan (TWD), Hong Kong (HKD), Singapore (SGD), Malaysia (MYR), Thailand (THB), Vietnam (VND), Indonesia (IDR), Philippines (PHP) |
+| South Asia, Oceania, Gulf | India (INR), Australia (AUD), New Zealand (NZD), United Arab Emirates (AED), Saudi Arabia (SAR), Qatar (QAR) |
+
+The live list comes from the API: `GET https://client-api.fispera.com/api/v1/countries`.
+
+## Türkiye: GİB e-Arşiv and e-Fatura portal extension
+
+For companies in Türkiye, the **Fispera — GİB Portals** browser extension works on GİB's own e-Arşiv Portal and e-Fatura Portal, inside the session you open yourself. You issue the document on GİB's portal; Fispera prepares it and the extension fills the form.
+
+1. Once, in Fispera's settings: set the e-Document channel to "I issue them myself on GİB's portals".
+2. In Fispera, approve the invoice and choose "Issue e-Archive invoice" or "Issue e-Invoice".
+3. Sign in to the GİB portal with your own password and press "Fill in portal" in the side panel.
+4. The extension compares the portal's own row amounts, VAT and amount payable with Fispera and tells you if they differ. You check the form and press "Oluştur".
+5. e-Arşiv: you confirm GİB's SMS code. e-Fatura: you sign the draft with GİB's signing tool and your e-seal, then press "Gönder".
+6. The GİB document number, the ETTN and the document's HTML (and its XML, when the portal provides it) are written to the invoice in Fispera.
+
+It also brings incoming e-invoices from the e-Fatura Portal inbox into Fispera (last 30 days, 3 months or 6 months); an invoice you accept becomes a draft purchase invoice. Pressing "Oluştur", signing, the SMS confirmation, cancelling and deleting stay with you; your GİB password never enters the extension or Fispera.
+
+[Chrome Web Store](https://chromewebstore.google.com/detail/goepnadhaagglmnombfpjimjjpclbmnp) (Chrome 116 or later) · [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ocelmnijblinmehdopbemafgpfijlobh) · [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/fispera-gib-portals/) · [Extension page](https://www.fispera.com/en/browser-extension.html)
 
 ## FAQ
 
-- **What is pre-accounting software?** — The day-to-day books of a business: invoices, expenses, what customers owe and what you owe suppliers, stock, cash and bank. Fispera keeps them in one ledger and hands your accountant the trial balance, the ledger and a ZIP export.
-- **How do I issue an e-Arşiv invoice on the GİB portal with Fispera?** — With the e-Document channel set to "I issue them myself on GİB's portals", approve the invoice in Fispera, sign in to the GİB e-Arşiv Portal, press "Fill in portal" in the extension, check the form, press "Oluştur" and confirm GİB's SMS code. The document number comes back to Fispera on its own.
-- **Can I issue an e-Fatura on the e-Fatura Portal?** — Yes, if your company is registered with GİB as an e-Fatura user. Signing needs GİB's signing tool running on your computer and your e-seal.
-- **How do I bring incoming e-invoices from the e-Fatura Portal into my books?** — Sign in to the e-Fatura Portal and use "Bring incoming invoices into Fispera" in the extension.
-- **Does the extension see my GİB password?** — No. You sign in to the portal yourself; the extension connects to Fispera with your open Fispera session.
+- **Which countries does Fispera support?** — 57. The United States and Türkiye have full country packs; the other 55 run on the international baseline in their own currency. See [Supported countries](#supported-countries).
+- **Does Fispera calculate VAT or sales tax for my country?** — In Türkiye the standard VAT rate and withholding rules are built in. In the United States and in the baseline countries a document line carries the tax rate you define; Fispera assumes no rate.
+- **Can one login work in companies in different countries?** — Yes, if you are a member of each company. Each company is opened in its own country and keeps its own currency and chart of accounts.
+- **What does my accountant get?** — The trial balance, the ledger and a ZIP export.
+- **Does Fispera issue e-invoices for me?** — No. In Türkiye you issue e-Arşiv and e-Fatura documents yourself on GİB's portals; the extension fills the form.
 - **Is Fispera open source?** — No. This repository is the product page; the service's source code is not here.
 
 [fispera.com](https://www.fispera.com/en/index.html) · [Reports](https://www.fispera.com/en/feature-reports.html) · [Privacy](https://www.fispera.com/en/legal/privacy.html) · [Terms](https://www.fispera.com/en/legal/terms.html)
@@ -77,60 +88,63 @@ Pick a period (last 30 days, 3 months or 6 months) and press "Bring incoming inv
 
 ## Türkçe
 
-### Fispera: web tabanlı ön muhasebe programı ve GİB portalı eklentisi
+### Fispera: çok ülkeli, web tabanlı ön muhasebe programı
 
-Fispera, Türkiye'deki işletmeler için ön muhasebe programıdır: satış ve alış faturaları, cari hesap, stok, kasa ve banka, çek ve senet tek defterde; ay sonunda mali müşavire düzenli bir çıktı. e-Arşiv ve e-Fatura belgelerinizi GİB'in kendi portallarında kesersiniz; "Fispera — GİB Portalları" eklentisi formu sizin yerinize doldurur.
+Fispera küçük işletmeler için ön muhasebe programıdır: satış ve alış faturaları, cari hesap, stok, kasa ve banka, çek ve senet tek defterde; ay sonunda mali müşavire düzenli bir çıktı. Her firma kendi ülkesinde açılır; ülke, firmanın para birimini, sayı ve tarih biçimini, hesap planını ve vergi numarası denetimini belirler (tam paketlerde ülkenin kendi denetimi, diğerlerinde genel biçim denetimi). Firma 57 ülkeden birinde açılabilir; ABD ve Türkiye için tam ülke paketi vardır.
 
-[Uygulamayı aç](https://webapp.fispera.com) · [fispera.com](https://www.fispera.com/tr/index.html) · [Tarayıcı eklentisi](https://www.fispera.com/tr/browser-extension.html) · [Destek](https://www.fispera.com/tr/support.html)
+[Uygulamayı aç](https://webapp.fispera.com) · [fispera.com](https://www.fispera.com/tr/index.html) · [Destek](https://www.fispera.com/tr/support.html)
 
-### Neler var
+### Her ülkede her firmaya
 
-- **Satış faturası** — satır, iskonto, KDV ve tevkifat; onayla, iptal et, geri al, arşivle; teklif ya da siparişi faturaya çevir; müşterinin giriş yapmadan açtığı paylaşım bağlantısı
-- **Giderler** — alış faturası; maaş, vergi ve banka giderleri, her biri kendi ödemesiyle
+- **Satış faturası** — satır, iskonto ve vergi; onayla, iptal et, geri al, arşivle; teklif ya da siparişi faturaya çevir; müşterinin giriş yapmadan açtığı paylaşım bağlantısı
+- **Giderler** — alış faturası ve diğer giderler, her biri kendi ödemesiyle
 - **Cari hesap takibi** — müşteri ve tedarikçi kartı, cari ekstre, karttan tahsilat ve ödeme
 - **Stok takibi** — ürün ve hizmet kataloğu; depo bazında giriş, çıkış, sayım, düzeltme ve depolar arası transfer; düşük stok listesi ve stok değeri
 - **Kasa ve banka** — kasa, banka, kredi kartı ve POS hesapları, her biri kendi para biriminde; virman
 - **Banka ekstresi eşleştirme** — ekstreyi CSV olarak içe al, her satırı bekleyen belgeyle eşleştir
 - **Çek ve senet takibi** — portföyde, tahsile verildi, tahsil edildi, ciro edildi, vadesi bekliyor, ödendi, karşılıksız
-- **Raporlar** — gelir-gider, KDV özeti, nakit durumu, nakit akış tahmini, kategoriye göre gider, alacak ve borç yaşlandırma
-- **Defter** — mizan ve defter-i kebir
+- **Raporlar** — gelir-gider, vergi özeti, nakit durumu, nakit akış tahmini, kategoriye göre gider, alacak ve borç yaşlandırma
+- **Defter** — mizan ve büyük defter
 - **Çıktılar** — alacak ve borç yaşlandırma XLSX; mali müşavir için tek ZIP
 - **Toplu içe aktarma** — cari ve ürünler CSV şablonuyla
-- **Çok şirket, tek giriş** — sahip, yönetici, muhasebeci, personel ve izleyici rolleri; denetim izi
+- **Çok şirket, tek giriş** — üyesi olduğunuz firmalar arasında geçiş, her firma kendi ülkesinde; sahip, yönetici, muhasebeci, personel ve izleyici rolleri; denetim izi
 
-### e-Arşiv fatura nasıl kesilir? (GİB e-Arşiv Portalı)
+Vergi oranlarını firma kendisi tanımlar. Yalnız Türkiye'de yerleşik genel oran vardır (%20); diğer ülkelerde Fispera oran varsaymaz. Web uygulaması İngilizce ve Türkçedir.
 
-1. Bir kez, Fispera ayarlarında: e-Belge kanalı olarak "GİB portallarında kendim keserim"i seçin. Belgeyi GİB'in portalında siz kesersiniz; Fispera hazırlar, eklenti formu doldurur.
-2. Fispera'da faturayı onaylayın ve "e-Arşiv fatura kes"i seçin.
-3. GİB e-Arşiv Portalı'na kendi şifrenizle girin.
-4. Eklentinin yan panelinde "Portalda doldur"a basın: alıcı, satırlar, birimler, KDV ve tevkifat portal formuna yazılır.
-5. Eklenti portalın hesapladığı satır tutarlarını, KDV'yi ve ödenecek tutarı Fispera ile karşılaştırır. Kontrol edip "Oluştur"a basarsınız.
-6. GİB'in SMS kodunu onaylarsınız; belge numarası, ETTN ve HTML (portal verdiğinde XML de) Fispera'daki faturaya kendiliğinden işlenir.
+### Desteklenen ülkeler
 
-**e-Fatura Portalı'nda** adımlar aynıdır; yalnız onay farklıdır: "Taslaklar"da "Onay (İmza Aracıyla)" ile GİB İmzalama Aracı ve mali mührünüzle imzalar, "Gönder"e basarsınız. e-Fatura Portalı'nda yalnız GİB'e e-Fatura mükellefi olarak kayıtlı firma fatura kesebilir.
+- **Tam paket — ABD:** Schedule C satırlarına bağlı hesap planı; EIN, SSN ve ITIN denetimi; şirket türüne göre federal beyanname formu (Schedule C, Form 1065, Form 1120-S, Form 1120) ve form raporu; tedarikçi W-9 durumu ve Form 1099 takibi; tahmini vergi.
+- **Tam paket — Türkiye:** Tek Düzen Hesap Planı; VKN ve TCKN denetimi; %20 genel KDV oranı; faturada KDV tevkifatı ve stopaj; vergi dairesi; GİB portal eklentisi.
+- **Uluslararası taban — 55 ülke:** ülkenin kendi para birimi ve biçimi, nötr hesap planı, genel vergi numarası biçim denetimi; yasal özellik ve varsayılan vergi oranı yoktur.
+  - Avro bölgesi: Avusturya, Belçika, Bulgaristan, Hırvatistan, Kıbrıs, Estonya, Finlandiya, Fransa, Almanya, Yunanistan, İrlanda, İtalya, Letonya, Litvanya, Lüksemburg, Malta, Hollanda, Portekiz, Slovakya, Slovenya, İspanya
+  - AB, kendi para birimiyle: Çekya, Danimarka, Macaristan, Polonya, Romanya, İsveç
+  - Avrupa'nın geri kalanı: Birleşik Krallık, İsviçre, Norveç, İzlanda, Ukrayna
+  - Avrasya: Rusya, Kazakistan, Azerbaycan, Gürcistan
+  - Amerika: Kanada, Meksika
+  - Doğu ve Güneydoğu Asya: Çin, Japonya, Güney Kore, Tayvan, Hong Kong, Singapur, Malezya, Tayland, Vietnam, Endonezya, Filipinler
+  - Güney Asya, Okyanusya, Körfez: Hindistan, Avustralya, Yeni Zelanda, Birleşik Arap Emirlikleri, Suudi Arabistan, Katar
 
-### Gelen e-Faturalar
+### Türkiye: GİB e-Arşiv ve e-Fatura portal eklentisi
 
-Yan panelde dönemi seçin (son 30 gün, 3 ay ya da 6 ay) ve "Gelen faturaları Fispera'ya aktar"a basın. e-Fatura Portalı'nın Gelen Kutusu'ndaki faturalar Fispera'nın gelen e-belgelerine düşer; gönderen, tarih, KDV ve toplam faturanın XML'inden okunur, her fatura bir kez kaydedilir. Fispera'da kabul ettiğiniz fatura taslak alış faturası olur. Kabul ya da ret yanıtını portalda mali mührünüzle verirsiniz.
+Türkiye'deki firmalar için "Fispera — GİB Portalları" eklentisi GİB'in kendi e-Arşiv Portalı ve e-Fatura Portalı'nda, sizin açtığınız oturumda çalışır. Belgeyi GİB'in portalında siz kesersiniz; Fispera hazırlar, eklenti formu doldurur.
 
-### Eklentinin denetledikleri ve size bıraktıkları
+1. Bir kez, Fispera ayarlarında: e-Belge kanalı olarak "GİB portallarında kendim keserim"i seçin.
+2. Fispera'da faturayı onaylayın ve "e-Arşiv fatura kes" ya da "e-Fatura kes"i seçin.
+3. GİB portalına kendi şifrenizle girin, eklentinin yan panelinde "Portalda doldur"a basın.
+4. Eklenti portalın hesapladığı satır tutarlarını, KDV'yi ve ödenecek tutarı Fispera ile karşılaştırır, fark varsa söyler. Kontrol edip "Oluştur"a basarsınız.
+5. e-Arşiv'de GİB'in SMS kodunu onaylarsınız; e-Fatura'da taslağı GİB İmzalama Aracı ve mali mührünüzle imzalayıp "Gönder"e basarsınız.
+6. Belge numarası, ETTN ve HTML (portal verdiğinde XML de) Fispera'daki faturaya kendiliğinden işlenir.
 
-- Portalda giriş yapan vergi numarası Fispera firmanızınki değilse hiçbir şey yazılmaz.
-- Yazmadan önce portal formu denetlenir; eksik alan doldurmayı durdurur ve bildirilir.
-- Gelen fatura yalnız alıcısı bu firma ise kaydedilir.
-- "Oluştur", imza, SMS onayı, iptal ve silme sizde kalır.
-- GİB şifreniz ne eklentiye ne Fispera'ya girer.
-- Eklenti yalnız GİB portal adreslerinde ve Fispera'da çalışır.
+Eklenti e-Fatura Portalı'nın Gelen Kutusu'ndaki faturaları da Fispera'ya aktarır (son 30 gün, 3 ay ya da 6 ay); kabul ettiğiniz fatura taslak alış faturası olur. "Oluştur", imza, SMS onayı, iptal ve silme sizde kalır; GİB şifreniz ne eklentiye ne Fispera'ya girer.
 
-İndir: [Chrome Web Store](https://chromewebstore.google.com/detail/goepnadhaagglmnombfpjimjjpclbmnp) (Chrome 116 ve üstü) · [Edge Eklentileri](https://microsoftedge.microsoft.com/addons/detail/ocelmnijblinmehdopbemafgpfijlobh) · [Firefox Eklentileri](https://addons.mozilla.org/tr/firefox/addon/fispera-gib-portals/)
+İndir: [Chrome Web Store](https://chromewebstore.google.com/detail/goepnadhaagglmnombfpjimjjpclbmnp) (Chrome 116 ve üstü) · [Edge Eklentileri](https://microsoftedge.microsoft.com/addons/detail/ocelmnijblinmehdopbemafgpfijlobh) · [Firefox Eklentileri](https://addons.mozilla.org/tr/firefox/addon/fispera-gib-portals/) · [Eklenti sayfası](https://www.fispera.com/tr/browser-extension.html)
 
 ### Sık sorulanlar
 
-- **Ön muhasebe programı nedir?** — İşletmenin günlük defteri: fatura, gider, alacak ve borç, stok, kasa ve banka. Fispera bunları tek defterde tutar; mali müşavire mizan, kebir ve ZIP çıktısı verir.
-- **Cari hesap ve stok aynı programda mı?** — Evet. Cari kart, cari ekstre ve depo bazında stok aynı defteri okur.
-- **Çek senet takibini Excel yerine nerede yaparım?** — Fispera'nın çek ve senet ekranında; her belge portföyden tahsile, ciroya ya da karşılıksıza kadar durumuyla izlenir.
+- **Fispera hangi ülkelerde kullanılır?** — 57 ülkede. ABD ve Türkiye tam ülke paketiyle, diğer 55 ülke uluslararası tabanla, kendi para birimleriyle.
+- **Tek girişle farklı ülkelerdeki firmalarda çalışabilir miyim?** — Evet, her firmaya üye olduğunuz sürece. Her firma kendi ülkesinde açılır, kendi para birimini ve hesap planını tutar.
+- **Fispera benim adıma e-fatura keser mi?** — Hayır. Türkiye'de e-Arşiv ve e-Fatura belgelerini GİB'in portalında siz kesersiniz; eklenti formu doldurur.
 - **GİB şifremi eklentiye girer miyim?** — Hayır. Portala kendi şifrenizle siz girersiniz; eklenti Fispera'ya açık Fispera oturumunuzla bağlanır.
-- **Gelen e-Faturaları portaldan nasıl alırım?** — e-Fatura Portalı'na girip eklentideki "Gelen faturaları Fispera'ya aktar" ile.
 - **Fispera açık kaynak mı?** — Hayır. Bu depo ürün sayfasıdır; hizmetin kaynak kodu burada değildir.
 
 [fispera.com](https://www.fispera.com/tr/index.html) · [Raporlar](https://www.fispera.com/tr/feature-reports.html) · [Gizlilik](https://www.fispera.com/tr/legal/privacy.html) · [Kullanım koşulları](https://www.fispera.com/tr/legal/terms.html)
